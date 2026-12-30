@@ -158,7 +158,7 @@ struct PermissionFlowPanelView: View {
         if controller.showingAccessChoices {
             return PermissionFlowPane.PickerGuide(
                 key: "permission_flow.picker.control",
-                fallback: "%@ needs Accessibility to record on-screen text across apps. Click Override System Protections or Choose Apps."
+                fallback: "%@ needs Accessibility to record on-screen text across apps. Click Override System Protections."
             ).instructions(appName: appDisplayName, localeIdentifier: controller.localeIdentifier)
         }
         if let guide {

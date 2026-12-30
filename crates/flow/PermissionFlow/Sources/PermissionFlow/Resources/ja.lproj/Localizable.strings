@@ -39,5 +39,5 @@
 "permission_flow.picker.paste" = "ファイル選択画面で ⇧⌘G を押してパスをペーストします。";
 "permission_flow.picker.back" = "戻る";
 "permission_flow.picker.next" = "次の手順";
-"permission_flow.picker.control" = "%@ が各アプリの画面上のテキストを記録するにはアクセシビリティが必要です。Mac の完全な制御を許可するには「システム保護を上書き」、アクセスを制限するには「アプリを選択」をクリックします。";
+"permission_flow.picker.control" = "%@ が各アプリの画面上のテキストを記録するにはアクセシビリティが必要です。Mac の完全な制御を許可するには「システム保護を上書き」をクリックします。";
 "permission_flow.picker.confirm" = "各警告を読み、それぞれ「OK」をクリックします。システムとアプリの保護の上書きを許可し、macOS で認証して設定の変更を確定します。";

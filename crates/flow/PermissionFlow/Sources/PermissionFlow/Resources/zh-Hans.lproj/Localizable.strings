@@ -39,5 +39,5 @@
 "permission_flow.picker.paste" = "在文件选取窗口中按 ⇧⌘G，粘贴路径。";
 "permission_flow.picker.back" = "返回";
 "permission_flow.picker.next" = "后续步骤";
-"permission_flow.picker.control" = "%@ 需要辅助功能权限才能记录各个 App 的屏幕文字。点按“覆盖系统保护”以允许完全控制 Mac，或点按“选取 App”来限制访问范围。";
+"permission_flow.picker.control" = "%@ 需要辅助功能权限才能记录各个 App 的屏幕文字。点按“覆盖系统保护”以允许完全控制 Mac。";
 "permission_flow.picker.confirm" = "阅读每条警告并逐一点击“好”。允许覆盖系统与 App 保护，然后在 macOS 中进行身份验证并确认修改设置。";

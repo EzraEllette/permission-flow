@@ -39,5 +39,5 @@
 "permission_flow.picker.paste" = "In the chooser, press ⇧⌘G and paste.";
 "permission_flow.picker.back" = "Back";
 "permission_flow.picker.next" = "Next steps";
-"permission_flow.picker.control" = "%@ needs Accessibility to record on-screen text across apps. Click Override System Protections or Choose Apps.";
+"permission_flow.picker.control" = "%@ needs Accessibility to record on-screen text across apps. Click Override System Protections.";
 "permission_flow.picker.confirm" = "Click OK on each warning → Allow System & App Protection Override → Modify Settings.";

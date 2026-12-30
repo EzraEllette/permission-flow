@@ -39,5 +39,5 @@
 "permission_flow.picker.paste" = "Na janela de seleção de arquivos, pressione ⇧⌘G e cole o caminho.";
 "permission_flow.picker.back" = "Voltar";
 "permission_flow.picker.next" = "Próximos passos";
-"permission_flow.picker.control" = "%@ precisa de Acessibilidade para registrar o texto na tela em todos os apps. Clique em Ignorar Proteções do Sistema para dar controle total do Mac ou escolha os apps para limitar o acesso.";
+"permission_flow.picker.control" = "%@ precisa de Acessibilidade para registrar o texto na tela em todos os apps. Clique em Ignorar Proteções do Sistema para dar controle total do Mac.";
 "permission_flow.picker.confirm" = "Leia cada aviso e clique em OK. Permita ignorar as proteções do sistema e dos apps, autentique-se no macOS e confirme as alterações.";

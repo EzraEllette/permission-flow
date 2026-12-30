@@ -39,5 +39,5 @@
 "permission_flow.picker.paste" = "Drücke im Dateidialog ⇧⌘G und füge den Pfad ein.";
 "permission_flow.picker.back" = "Zurück";
 "permission_flow.picker.next" = "Nächste Schritte";
-"permission_flow.picker.control" = "%@ benötigt Bedienungshilfen, um Bildschirmtext in Apps aufzuzeichnen. Klicke auf „Systemschutz umgehen“ für volle Kontrolle über den Mac oder „Apps auswählen“ für eingeschränkten Zugriff.";
+"permission_flow.picker.control" = "%@ benötigt Bedienungshilfen, um Bildschirmtext in Apps aufzuzeichnen. Klicke auf „Systemschutz umgehen“ für volle Kontrolle über den Mac.";
 "permission_flow.picker.confirm" = "Lies jede Warnung und klicke auf „OK“. Erlaube das Umgehen des System- und App-Schutzes, authentifiziere dich in macOS und bestätige die Änderungen.";

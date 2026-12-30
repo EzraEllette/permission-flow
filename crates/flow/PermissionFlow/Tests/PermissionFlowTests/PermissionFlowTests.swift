@@ -571,7 +571,7 @@ func followsAccessibilityChoiceAndAllowsReturningToPicker() throws {
     let title = view.headerTitle(for: guide)
     #expect(title.range(of: "needs Accessibility to record on-screen text across apps") != nil)
     #expect(title.range(of: "Override System Protections") != nil)
-    #expect(title.range(of: "Choose Apps") != nil)
+    #expect(title.range(of: "Choose Apps") == nil)
     #expect(title.range(of: "Example") != nil)
     #expect(view.approvalInstructions.contains("Allow System & App Protection Override"))
     #expect(view.approvalInstructions.contains("Modify Settings"))

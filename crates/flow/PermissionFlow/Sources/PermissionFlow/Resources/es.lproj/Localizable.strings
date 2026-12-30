@@ -39,5 +39,5 @@
 "permission_flow.picker.paste" = "En el selector de archivos, pulsa ⇧⌘G y pega la ruta.";
 "permission_flow.picker.back" = "Atrás";
 "permission_flow.picker.next" = "Pasos siguientes";
-"permission_flow.picker.control" = "%@ necesita Accesibilidad para registrar el texto en pantalla en todas las apps. Haz clic en Anular las protecciones del sistema para dar control total del Mac o selecciona las apps para limitar el acceso.";
+"permission_flow.picker.control" = "%@ necesita Accesibilidad para registrar el texto en pantalla en todas las apps. Haz clic en Anular las protecciones del sistema para dar control total del Mac.";
 "permission_flow.picker.confirm" = "Lee cada aviso y pulsa Aceptar. Permite anular las protecciones del sistema y las apps, autentícate en macOS y confirma los cambios.";

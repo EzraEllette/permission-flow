@@ -39,5 +39,5 @@
 "permission_flow.picker.paste" = "Dans la fenêtre de sélection, appuyez sur ⇧⌘G et collez le chemin.";
 "permission_flow.picker.back" = "Retour";
 "permission_flow.picker.next" = "Étapes suivantes";
-"permission_flow.picker.control" = "%@ a besoin de l’accessibilité pour enregistrer le texte affiché dans les apps. Cliquez sur Ignorer les protections du système pour un contrôle total du Mac ou sélectionnez les apps pour limiter l’accès.";
+"permission_flow.picker.control" = "%@ a besoin de l’accessibilité pour enregistrer le texte affiché dans les apps. Cliquez sur Ignorer les protections du système pour un contrôle total du Mac.";
 "permission_flow.picker.confirm" = "Lisez chaque avertissement et cliquez sur OK. Autorisez la dérogation aux protections du système et des apps, authentifiez-vous dans macOS et confirmez la modification.";
