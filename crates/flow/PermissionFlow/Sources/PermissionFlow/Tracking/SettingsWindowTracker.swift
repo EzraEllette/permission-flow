@@ -20,6 +20,8 @@ final class SettingsWindowTracker {
     private let missingAppThreshold = 12
 
     var onFrameChange: ((CGRect) -> Void)?
+    var onSheetChange: ((Bool) -> Void)?
+    private var showingSheet = false
     var onTrackingEnded: (() -> Void)?
     private(set) var currentFrame: CGRect?
 
@@ -75,6 +77,7 @@ final class SettingsWindowTracker {
         windowObserver = nil
         observedWindow = nil
         currentFrame = nil
+        showingSheet = false
         hasActiveTrackingTarget = false
         missingAppPollCount = 0
     }
@@ -322,7 +325,7 @@ final class SettingsWindowTracker {
         // That is why a manual vertical compensation such as +28 can appear to
         // "fix" the issue: it is effectively trimming some bottom framing from
         // the tracked window frame before the panel snaps underneath it.
-        let bestMatch = windows
+        let frames = windows
             .filter { window in
                 guard let ownerPID = window[kCGWindowOwnerPID as String] as? pid_t else { return false }
                 guard ownerPID == pid else { return false }
@@ -337,9 +340,21 @@ final class SettingsWindowTracker {
                 guard frame.width > 320, frame.height > 240 else { return nil }
                 return frame
             }
-            .max(by: { $0.width * $0.height < $1.width * $1.height })
 
-        return bestMatch
+        let sheet = Self.hasSheet(in: frames)
+        if sheet != showingSheet {
+            showingSheet = sheet
+            onSheetChange?(sheet)
+        }
+        return frames.max(by: { $0.width * $0.height < $1.width * $1.height })
+    }
+
+    // Before AX consent we can see window geometry, never the dialog contents.
+    // A frontmost sheet overlaps its parent. This hint only changes help text.
+    static func hasSheet(in frames: [CGRect]) -> Bool {
+        guard let front = frames.first else { return false }
+        let center = CGPoint(x: front.midX, y: front.midY)
+        return frames.dropFirst().contains { $0.contains(center) }
     }
 
     /// Converts a global top-left-origin rectangle from CG/AX space into

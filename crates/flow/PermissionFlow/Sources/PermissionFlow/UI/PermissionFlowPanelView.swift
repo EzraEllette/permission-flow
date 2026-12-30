@@ -35,7 +35,11 @@ struct PermissionFlowPanelView: View {
             let guide = controller.currentPane?.pickerGuide()
             VStack(alignment: .leading, spacing: 6) {
                 header(guide: guide)
-                if let primaryApp = controller.preferredAppURL {
+                if controller.showingAccessChoices {
+                    Text(approvalInstructions)
+                        .font(.callout)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else if let primaryApp = controller.preferredAppURL {
                     if guide == nil {
                         AppDragItemView(
                             url: primaryApp,
@@ -79,7 +83,7 @@ struct PermissionFlowPanelView: View {
     func header(guide: PermissionFlowPane.PickerGuide?) -> some View {
         HStack(alignment: .top, spacing: 3) {
             if guide != nil {
-                Image(systemName: "plus.circle.fill")
+                Image(systemName: controller.showingAccessChoices ? "checklist" : "plus.circle.fill")
                     .foregroundStyle(.tint)
                     .accessibilityHidden(true)
             } else {
@@ -96,6 +100,17 @@ struct PermissionFlowPanelView: View {
                 } else if guide != nil {
                     // Changing focus doesn't move Settings or trigger a new panel measurement.
                     reopenButton.hidden()
+                }
+                if guide != nil && controller.currentPane == .accessibility {
+                    Button {
+                        controller.showAccessChoices(!controller.showingAccessChoices)
+                    } label: {
+                        Label(controller.showingAccessChoices ? backTitle : nextTitle,
+                              systemImage: controller.showingAccessChoices ? "chevron.backward.circle" : "chevron.forward.circle")
+                            .labelStyle(.iconOnly)
+                    }
+                    .help(controller.showingAccessChoices ? backTitle : nextTitle)
+                    .buttonStyle(.borderless)
                 }
                 closeButton
             }
@@ -127,7 +142,25 @@ struct PermissionFlowPanelView: View {
         .buttonStyle(.borderless)
     }
 
-    private func headerTitle(for guide: PermissionFlowPane.PickerGuide?) -> AttributedString {
+    private func localized(_ key: String, _ fallback: String) -> String {
+        PermissionFlowLocalizer.string(key, defaultValue: fallback, localeIdentifier: controller.localeIdentifier)
+    }
+
+    private var backTitle: String { localized("permission_flow.picker.back", "Back") }
+    private var nextTitle: String { localized("permission_flow.picker.next", "Next steps") }
+
+    var approvalInstructions: String {
+        localized("permission_flow.picker.confirm",
+                  "Read each warning. If you agree, click OK for each, then Allow System & App Protection Override. Authenticate in macOS and click Modify Settings if asked.")
+    }
+
+    func headerTitle(for guide: PermissionFlowPane.PickerGuide?) -> AttributedString {
+        if controller.showingAccessChoices {
+            return PermissionFlowPane.PickerGuide(
+                key: "permission_flow.picker.control",
+                fallback: "To give %@ full control of your Mac, click Override System Protections. For limited access, click Choose Apps."
+            ).instructions(appName: appDisplayName, localeIdentifier: controller.localeIdentifier)
+        }
         if let guide {
             return guide.instructions(appName: appDisplayName, localeIdentifier: controller.localeIdentifier)
         }

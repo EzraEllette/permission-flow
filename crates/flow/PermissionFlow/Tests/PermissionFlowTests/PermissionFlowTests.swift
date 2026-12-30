@@ -542,3 +542,39 @@ private func waitForNextRunLoop() async {
     }
 }
 #endif
+
+#if os(macOS)
+@Test
+@MainActor
+func detectsSettingsSheetFromWindowGeometryOnly() {
+    let settings = CGRect(x: 681, y: 392, width: 740, height: 625)
+    let sheet = CGRect(x: 781, y: 535, width: 540, height: 338)
+    #expect(!SettingsWindowTracker.hasSheet(in: []))
+    #expect(!SettingsWindowTracker.hasSheet(in: [settings]))
+    #expect(SettingsWindowTracker.hasSheet(in: [sheet, settings]))
+    #expect(!SettingsWindowTracker.hasSheet(in: [sheet.offsetBy(dx: 740, dy: 0), settings]))
+}
+
+@Test(.enabled(if: PermissionFlowPane.accessibility.pickerGuide() != nil))
+@MainActor
+func followsAccessibilityChoiceAndAllowsReturningToPicker() throws {
+    let app = URL(fileURLWithPath: "/Applications/Example.app")
+    let controller = PermissionFlowController(configuration: .init(requiredAppURLs: [app], localeIdentifier: "en"))
+    controller.currentPane = .screenRecording
+    controller.showAccessChoices(true)
+    #expect(!controller.showingAccessChoices)
+    controller.currentPane = .accessibility
+    let guide = try #require(PermissionFlowPane.accessibility.pickerGuide())
+    let view = PermissionFlowPanelView(controller: controller)
+    #expect(view.headerTitle(for: guide).range(of: "Recently Requested") != nil)
+    controller.showAccessChoices(true)
+    let title = view.headerTitle(for: guide)
+    #expect(title.range(of: "Override System Protections") != nil)
+    #expect(title.range(of: "Choose Apps") != nil)
+    #expect(title.range(of: "Example") != nil)
+    #expect(view.approvalInstructions.contains("Allow System & App Protection Override"))
+    #expect(view.approvalInstructions.contains("Modify Settings"))
+    controller.showAccessChoices(false)
+    #expect(view.headerTitle(for: guide).range(of: "Recently Requested") != nil)
+}
+#endif

@@ -30,6 +30,17 @@ public final class PermissionFlowController: ObservableObject {
     /// The permission pane currently being guided.
     @Published public internal(set) var currentPane: PermissionFlowPane?
 
+    @Published private(set) var showingAccessChoices = false
+
+    func showAccessChoices(_ show: Bool) {
+        guard currentPane == .accessibility, currentPane?.pickerGuide() != nil,
+              showingAccessChoices != show else { return }
+        showingAccessChoices = show
+        guard let panel, let frame = tracker.currentFrame else { return }
+        panel.rebuildContent()
+        panel.snap(to: frame)
+    }
+
     /// Drives the visibility of the "reopen settings" action.
     @Published var isSettingsFrontmost = false
 
@@ -86,6 +97,7 @@ public final class PermissionFlowController: ObservableObject {
         closeOtherActivePanelIfNeeded()
 
         rememberPreviousFrontmostApplication()
+        showingAccessChoices = false
         currentPane = pane
         pendingLaunchSourceFrame = sourceFrameInScreen
         mergeDroppedApps(with: suggestedAppURLs)
@@ -197,6 +209,9 @@ public final class PermissionFlowController: ObservableObject {
     }
 
     private func bindTrackerCallbacks() {
+        tracker.onSheetChange = { [weak self] visible in
+            self?.showAccessChoices(visible)
+        }
         tracker.onFrameChange = { [weak self] frame in
             Task { @MainActor [weak self] in
                 guard let self else { return }
