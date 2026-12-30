@@ -267,13 +267,13 @@ final class FloatingDropPanel: NSPanel {
         orderFrontRegardless()
     }
 
-    /// Anchor to the display containing most of Settings when it spans displays.
+    /// Calculates the final panel frame relative to the System Settings window.
+    /// The panel aligns to the trailing content area, stays underneath the
+    /// window, and is clamped to the visible frame of the matching screen.
     private func targetFrame(for settingsFrame: CGRect) -> CGRect {
-        func overlap(_ screen: NSScreen) -> CGFloat {
-            let rect = screen.frame.intersection(settingsFrame)
-            return rect.width * rect.height
-        }
-        let screenFrame = NSScreen.screens.max { overlap($0) < overlap($1) }?.visibleFrame ?? settingsFrame
+        let screenFrame = NSScreen.screens
+            .first(where: { $0.frame.intersects(settingsFrame) })?
+            .visibleFrame ?? settingsFrame
 
         // The helper panel is anchored to the trailing content area of System
         // Settings rather than the full window width because the leading
@@ -281,15 +281,33 @@ final class FloatingDropPanel: NSPanel {
         let contentMinX = settingsFrame.minX + sidebarWidth
         let availableContentWidth = max(240, settingsFrame.width - sidebarWidth)
         let maximumWidth = min(availableContentWidth, screenFrame.width - (screenInset * 2))
-        if panelController?.currentPane?.pickerGuide() != nil {
-            return pickerFrame(for: settingsFrame, in: screenFrame, width: maximumWidth)
-        }
+        // Only the legacy drag card needs the upper drop target.
         let isScreenRecording = panelController?.currentPane == .screenRecording
+            && PermissionFlowPane.screenRecording.pickerGuide() == nil
         let width = isScreenRecording
             ? min(max(360, maximumWidth * 0.58), maximumWidth - 28)
             : maximumWidth
         let height = measuredPanelHeight(for: width)
 
+        // This is the place to tune visual attachment if the panel feels too
+        // far from the bottom edge of System Settings.
+        //
+        // Current behavior:
+        //   y = settingsFrame.minY - height
+        // means "place the panel immediately below the tracked window frame".
+        //
+        // If the tracked frame still includes some visual framing/shadow, the
+        // panel will look separated by that amount. A manual tweak such as:
+        //
+        //   y = settingsFrame.minY - height + 28
+        //
+        // is effectively saying "treat the bottom 28pt as non-visual spacing
+        // and pull the panel upward".
+        //
+        // This is usually a better place for that adjustment than
+        // SettingsWindowTracker.appKitScreenFrame(...), because the intent here
+        // is clearly visual alignment of the floating panel, not coordinate
+        // conversion of the tracked window.
         let recordingAnchor = isScreenRecording ? screenRecordingAnchorY() : nil
         if isScreenRecording, recordingAnchor == nil, recordingAnchorRetries < 50 {
             recordingAnchorRetries += 1
@@ -308,30 +326,6 @@ final class FloatingDropPanel: NSPanel {
         origin.y = max(screenFrame.minY + screenInset, min(origin.y, screenFrame.maxY - height - screenInset))
 
         return CGRect(origin: origin, size: CGSize(width: width, height: height))
-    }
-
-    // Clamping a bottom-aligned guide over Settings hides the Add button.
-    // Use the sidebar as a last resort when Settings fills the display.
-    func pickerFrame(for settings: CGRect, in visible: CGRect, width: CGFloat) -> CGRect {
-        let safe = visible.insetBy(dx: screenInset, dy: screenInset)
-        let height = measuredPanelHeight(for: width)
-        let x = min(max(settings.minX + sidebarWidth, safe.minX), safe.maxX - width)
-        if settings.minY - height >= safe.minY {
-            return CGRect(x: x, y: settings.minY - height, width: width, height: height)
-        }
-        if settings.maxY + screenInset + height <= safe.maxY {
-            return CGRect(x: x, y: settings.maxY + screenInset, width: width, height: height)
-        }
-
-        let left = settings.minX - screenInset - safe.minX
-        let right = safe.maxX - settings.maxX - screenInset
-        let useRight = right > left && right >= sidebarWidth
-        let available = useRight ? right : (left >= sidebarWidth ? left : left + sidebarWidth)
-        let sideWidth = min(width, max(available, sidebarWidth - screenInset * 2))
-        let sideHeight = measuredPanelHeight(for: sideWidth)
-        let sideX = useRight ? settings.maxX + screenInset : max(safe.minX, settings.minX - screenInset - sideWidth)
-        let sideY = max(safe.minY, min(settings.minY, safe.maxY - sideHeight))
-        return CGRect(x: sideX, y: sideY, width: sideWidth, height: sideHeight)
     }
 
     /// Places the screen-recording card immediately above the audio-only
@@ -491,10 +485,7 @@ final class FloatingDropPanel: NSPanel {
         }
         sizingView.setFrameSize(NSSize(width: width, height: sizingHeightLimit))
         sizingView.layoutSubtreeIfNeeded()
-        let height = ceil(sizingView.fittingSize.height)
-        // The drag card needs a stable target. Text-only picker panels can
-        // follow the measured SwiftUI height, including their own padding.
-        return guideWidth == nil ? max(minimumPanelHeight, height) : height
+        return max(minimumPanelHeight, sizingView.fittingSize.height)
     }
 
     /// Advances the current launch animation frame-by-frame until the panel

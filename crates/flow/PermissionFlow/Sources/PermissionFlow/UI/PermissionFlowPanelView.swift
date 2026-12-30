@@ -151,14 +151,14 @@ struct PermissionFlowPanelView: View {
 
     var approvalInstructions: String {
         localized("permission_flow.picker.confirm",
-                  "Review warnings → OK → Allow System & App Protection Override → authenticate → Modify Settings.")
+                  "Click OK on each warning → Allow System & App Protection Override → Modify Settings.")
     }
 
     func headerTitle(for guide: PermissionFlowPane.PickerGuide?) -> AttributedString {
         if controller.showingAccessChoices {
             return PermissionFlowPane.PickerGuide(
                 key: "permission_flow.picker.control",
-                fallback: "%@ needs Accessibility to record on-screen text across apps. Click Override System Protections for full Mac control or Choose Apps to limit access."
+                fallback: "%@ needs Accessibility to record on-screen text across apps. Click Override System Protections or Choose Apps."
             ).instructions(appName: appDisplayName, localeIdentifier: controller.localeIdentifier)
         }
         if let guide {

@@ -26,7 +26,7 @@
 "permission_flow.button.open" = "Open";
 "permission_flow.button.checking" = "Checking...";
 "permission_flow.picker.app_management" = "Turn on %@ in App Management. If it’s missing, click + to add it.";
-"permission_flow.picker.accessibility" = "Click +, then select %@ under Recently Requested or use Choose App…";
+"permission_flow.picker.accessibility" = "Click + → Recently Requested → %@.";
 "permission_flow.picker.bluetooth" = "Turn on %@ in Bluetooth. If it’s missing, click + to add it.";
 "permission_flow.picker.developer_tools" = "Turn on %@ in Developer Tools. If it’s missing, click + to add it.";
 "permission_flow.picker.full_disk_access" = "Open Full Disk Access if needed. Select %@ or click + to add it.";
@@ -39,5 +39,5 @@
 "permission_flow.picker.paste" = "In the chooser, press ⇧⌘G and paste.";
 "permission_flow.picker.back" = "Back";
 "permission_flow.picker.next" = "Next steps";
-"permission_flow.picker.control" = "%@ needs Accessibility to record on-screen text across apps. Click Override System Protections for full Mac control or Choose Apps to limit access.";
-"permission_flow.picker.confirm" = "Review warnings → OK → Allow System & App Protection Override → authenticate → Modify Settings.";
+"permission_flow.picker.control" = "%@ needs Accessibility to record on-screen text across apps. Click Override System Protections or Choose Apps.";
+"permission_flow.picker.confirm" = "Click OK on each warning → Allow System & App Protection Override → Modify Settings.";
