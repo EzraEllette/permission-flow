@@ -110,7 +110,7 @@ public enum PermissionFlowPane: String, CaseIterable, Codable, Sendable {
         case .accessibility:
             return PickerGuide(
                 key: "permission_flow.picker.accessibility",
-                fallback: "Click + in System & App Protection Override. Select %@ under Recently Requested or click Choose App…"
+                fallback: "Click +, then select %@ under Recently Requested or use Choose App…"
             )
         case .bluetooth:
             return PickerGuide(
