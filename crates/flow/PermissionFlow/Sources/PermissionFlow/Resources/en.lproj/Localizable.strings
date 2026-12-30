@@ -39,5 +39,5 @@
 "permission_flow.picker.paste" = "In the chooser, press ⇧⌘G and paste.";
 "permission_flow.picker.back" = "Back";
 "permission_flow.picker.next" = "Next steps";
-"permission_flow.picker.control" = "To give %@ full control of your Mac, click Override System Protections. For limited access, click Choose Apps.";
-"permission_flow.picker.confirm" = "Read each warning. If you agree, click OK for each, then Allow System & App Protection Override. Authenticate in macOS and click Modify Settings if asked.";
+"permission_flow.picker.control" = "%@ needs Accessibility to record on-screen text across apps. Click Override System Protections for full control of your Mac or Choose Apps to limit access.";
+"permission_flow.picker.confirm" = "Review each warning and click OK. Click Allow System & App Protection Override, then authenticate in macOS and click Modify Settings.";

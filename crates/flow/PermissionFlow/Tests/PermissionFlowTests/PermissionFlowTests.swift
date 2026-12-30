@@ -569,6 +569,7 @@ func followsAccessibilityChoiceAndAllowsReturningToPicker() throws {
     #expect(view.headerTitle(for: guide).range(of: "Recently Requested") != nil)
     controller.showAccessChoices(true)
     let title = view.headerTitle(for: guide)
+    #expect(title.range(of: "needs Accessibility to record on-screen text across apps") != nil)
     #expect(title.range(of: "Override System Protections") != nil)
     #expect(title.range(of: "Choose Apps") != nil)
     #expect(title.range(of: "Example") != nil)

@@ -39,5 +39,5 @@
 "permission_flow.picker.paste" = "在檔案選擇視窗中按 ⇧⌘G，貼上路徑。";
 "permission_flow.picker.back" = "返回";
 "permission_flow.picker.next" = "後續步驟";
-"permission_flow.picker.control" = "若要讓 %@ 完全控制 Mac，請按一下「覆蓋系統防護」。如要限制存取範圍，請按一下「選擇 App」。";
-"permission_flow.picker.confirm" = "請閱讀每則警告。若同意，請逐一按一下「好」，再允許覆蓋系統與 App 防護。在 macOS 中認證，並依提示確認修改設定。";
+"permission_flow.picker.control" = "%@ 需要輔助使用權限才能記錄各個 App 的螢幕文字。按一下「覆蓋系統防護」以允許完全控制 Mac，或按一下「選擇 App」來限制存取範圍。";
+"permission_flow.picker.confirm" = "閱讀每則警告並逐一按一下「好」。允許覆蓋系統與 App 防護，然後在 macOS 中認證並確認修改設定。";

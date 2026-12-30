@@ -39,5 +39,5 @@
 "permission_flow.picker.paste" = "파일 선택 창에서 ⇧⌘G를 누르고 경로를 붙여넣으세요.";
 "permission_flow.picker.back" = "뒤로";
 "permission_flow.picker.next" = "다음 단계";
-"permission_flow.picker.control" = "%@에 Mac의 전체 제어 권한을 부여하려면 시스템 보호 기능 오버라이드를 클릭하세요. 접근을 제한하려면 앱 선택을 클릭하세요.";
-"permission_flow.picker.confirm" = "각 경고를 읽고 동의하면 각각 확인을 클릭한 뒤 시스템 및 앱 보호 기능 오버라이드를 허용하세요. macOS에서 인증하고 메시지가 나타나면 설정 변경을 확인하세요.";
+"permission_flow.picker.control" = "%@에서 여러 앱의 화면 텍스트를 기록하려면 손쉬운 사용 권한이 필요합니다. Mac의 전체 제어를 허용하려면 시스템 보호 기능 오버라이드를, 접근을 제한하려면 앱 선택을 클릭하세요.";
+"permission_flow.picker.confirm" = "각 경고를 읽고 확인을 클릭하세요. 시스템 및 앱 보호 기능 오버라이드를 허용한 다음 macOS에서 인증하고 설정 변경을 확인하세요.";
