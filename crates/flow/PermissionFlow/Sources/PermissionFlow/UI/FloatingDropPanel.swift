@@ -201,6 +201,10 @@ final class FloatingDropPanel: NSPanel {
     /// its alpha and flies from the click anchor. The first appearance of a
     /// hidden panel waits one turn so SwiftUI can commit the drag card.
     func present(from sourceFrameInScreen: CGRect, to settingsFrame: CGRect) {
+        if let sheet = panelController?.accessSheetFrame {
+            placeBelowSheet(sheet, settings: settingsFrame)
+            return
+        }
         stopLaunchAnimation()
         guard sourceFrameInScreen.isEmpty == false else {
             place(at: targetFrame(for: settingsFrame), alpha: 1)
@@ -249,6 +253,10 @@ final class FloatingDropPanel: NSPanel {
     /// While the launch animation is still running, only the destination is
     /// updated so the motion stays continuous.
     func snap(to settingsFrame: CGRect) {
+        if let sheet = panelController?.accessSheetFrame {
+            placeBelowSheet(sheet, settings: settingsFrame)
+            return
+        }
         let target = targetFrame(for: settingsFrame)
         if launchSettingsFrame != nil {
             // Tracking updates can arrive during the launch. Updating the final
@@ -265,6 +273,30 @@ final class FloatingDropPanel: NSPanel {
             layoutForDisplay()
         }
         orderFrontRegardless()
+    }
+
+    // A tall warning sheet can extend below the main Settings window.
+    // Keep the original horizontal alignment and never clamp over its buttons.
+    func frameBelowSheet(_ sheet: CGRect, settings: CGRect) -> CGRect? {
+        let bottom = min(settings.minY, sheet.minY)
+        let anchor = CGRect(x: settings.minX, y: bottom, width: settings.width,
+                            height: settings.maxY - bottom)
+        let target = targetFrame(for: anchor)
+        return target.maxY <= bottom ? target : nil
+    }
+
+    private func placeBelowSheet(_ sheet: CGRect, settings: CGRect) {
+        stopLaunchAnimation()
+        guard let target = frameBelowSheet(sheet, settings: settings) else {
+            // Keep tracking so the next resize, move or dismissal restores it.
+            // A cancelled pre-draw may still have alpha zero and input disabled.
+            orderOut(nil)
+            alphaValue = 1
+            ignoresMouseEvents = false
+            hasShadow = true
+            return
+        }
+        place(at: target, alpha: 1)
     }
 
     /// Calculates the final panel frame relative to the System Settings window.

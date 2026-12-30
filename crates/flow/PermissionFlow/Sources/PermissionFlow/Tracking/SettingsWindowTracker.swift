@@ -21,7 +21,7 @@ final class SettingsWindowTracker {
 
     var onFrameChange: ((CGRect) -> Void)?
     var onSheetChange: ((Bool) -> Void)?
-    private var showingSheet = false
+    private(set) var sheetFrame: CGRect?
     var onTrackingEnded: (() -> Void)?
     private(set) var currentFrame: CGRect?
 
@@ -77,7 +77,7 @@ final class SettingsWindowTracker {
         windowObserver = nil
         observedWindow = nil
         currentFrame = nil
-        showingSheet = false
+        sheetFrame = nil
         hasActiveTrackingTarget = false
         missingAppPollCount = 0
     }
@@ -136,8 +136,11 @@ final class SettingsWindowTracker {
     /// This path does not need AX permission, so it acts as the initial or
     /// fallback geometry source while System Settings is opening.
     private func updateFrameFromWindowServer(for pid: pid_t) {
+        // The same sheet can expand from the app choices into the warning
+        // list without changing the parent window or opening another sheet.
+        let previousSheet = sheetFrame
         guard let frame = windowServerFrame(for: pid) else { return }
-        guard currentFrame != frame else { return }
+        guard currentFrame != frame || previousSheet != sheetFrame else { return }
         currentFrame = frame
         onFrameChange?(frame)
     }
@@ -341,16 +344,16 @@ final class SettingsWindowTracker {
                 return frame
             }
 
-        let sheet = Self.hasSheet(in: frames)
-        if sheet != showingSheet {
-            showingSheet = sheet
-            onSheetChange?(sheet)
+        let wasShowingSheet = sheetFrame != nil
+        sheetFrame = Self.hasSheet(in: frames) ? frames.first : nil
+        if wasShowingSheet != (sheetFrame != nil) {
+            onSheetChange?(sheetFrame != nil)
         }
         return frames.max(by: { $0.width * $0.height < $1.width * $1.height })
     }
 
     // Before AX consent we can see window geometry, never the dialog contents.
-    // A frontmost sheet overlaps its parent. This hint only changes help text.
+    // A frontmost sheet overlaps its parent. Only use this for the guide.
     static func hasSheet(in frames: [CGRect]) -> Bool {
         guard let front = frames.first else { return false }
         let center = CGPoint(x: front.midX, y: front.midY)

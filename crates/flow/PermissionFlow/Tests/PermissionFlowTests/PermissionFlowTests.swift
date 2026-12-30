@@ -579,3 +579,42 @@ func followsAccessibilityChoiceAndAllowsReturningToPicker() throws {
     #expect(view.headerTitle(for: guide).range(of: "Recently Requested") != nil)
 }
 #endif
+
+#if os(macOS)
+@Test(.enabled(if: PermissionFlowPane.accessibility.pickerGuide() != nil))
+@MainActor
+func accessibilityGuideClearsExpandingSheetAndWaitsForRoomBelow() throws {
+    let screen = try #require(NSScreen.main?.visibleFrame)
+    let app = URL(fileURLWithPath: "/Applications/Screenpipe PR 8300.app")
+    let controller = PermissionFlowController(configuration: .init(requiredAppURLs: [app], localeIdentifier: "en"))
+    controller.currentPane = .accessibility
+    controller.showAccessChoices(true)
+    let panel = FloatingDropPanel(controller: controller)
+    defer { panel.close() }
+
+    // AppKit coordinates from the 16-inch MacBook Pro. The warning sheet
+    // expands 149 points below Settings without changing the parent frame.
+    let settings = CGRect(x: screen.midX - 370, y: screen.minY + 374, width: 740, height: 646)
+    let choices = CGRect(x: settings.minX + 100, y: settings.minY + 154, width: 540, height: 338)
+    let warnings = CGRect(x: choices.minX, y: settings.minY - 149, width: 540, height: 743)
+    let first = try #require(panel.frameBelowSheet(choices, settings: settings))
+    let expanded = try #require(panel.frameBelowSheet(warnings, settings: settings))
+    #expect(first.maxY == settings.minY)
+    #expect(expanded.maxY == warnings.minY)
+    #expect(expanded.minX == first.minX)
+    #expect(expanded.size == first.size)
+    #expect(!expanded.intersects(warnings))
+
+    let lastFit = screen.minY + 12 + expanded.height - warnings.minY
+    for offset in [0.0, -1, 1, 0] {
+        let dy = lastFit + offset
+        let sheet = warnings.offsetBy(dx: 0, dy: dy)
+        let frame = panel.frameBelowSheet(sheet, settings: settings.offsetBy(dx: 0, dy: dy))
+        if offset < 0 {
+            #expect(frame == nil)
+        } else {
+            #expect(frame?.maxY == sheet.minY)
+        }
+    }
+}
+#endif

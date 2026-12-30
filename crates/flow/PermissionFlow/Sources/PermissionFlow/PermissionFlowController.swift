@@ -30,6 +30,11 @@ public final class PermissionFlowController: ObservableObject {
     /// The permission pane currently being guided.
     @Published public internal(set) var currentPane: PermissionFlowPane?
 
+    var accessSheetFrame: CGRect? {
+        guard currentPane == .accessibility, currentPane?.pickerGuide() != nil else { return nil }
+        return tracker.sheetFrame
+    }
+
     @Published private(set) var showingAccessChoices = false
 
     func showAccessChoices(_ show: Bool) {
